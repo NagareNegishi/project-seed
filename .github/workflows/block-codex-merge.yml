@@ -2,7 +2,7 @@ name: Block codex-setup merge
 
 # Required status check for the "Block-codex" branch ruleset on main.
 # Fails on purpose when a PR's source branch is codex-setup; passes for
-# everything else. See AGENTS.md / CLAUDE.md branching notes for why.
+# everything else. Why: docs/reference/codex.md.
 
 on:
   pull_request:
