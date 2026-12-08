@@ -30,5 +30,3 @@ If Codex is needed, build it in a separate repo, starting from `codex-archive/`.
 ## Guards in this repo
 
 - `.gitignore` excludes `AGENTS.md`, `.codex/`, `.agents/`.
-- `.github/workflows/block-codex-merge.yml` fails any PR from `codex-setup` into
-  `main` (required check in the "Block-codex" ruleset).
