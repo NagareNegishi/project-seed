@@ -11,6 +11,11 @@ description: >
 Entries are `memory/<type>_<slug>.md`, indexed by `memory/MEMORY.md`. The store is
 curated, not appended to: run the gate in order and stop at the first fail.
 
+## 0. Never mid-task
+
+Never touch `memory/` mid-task, even after a correction. At task end, propose only a
+pattern that held, as plain text; write it only once approved.
+
 ## 1. Earn the entry
 
 Do not write when the fact is any of:
@@ -113,8 +118,10 @@ an entry updates it in the same turn: one line, under the heading matching its t
 
 ```bash
 mkdir -p memory
-grep -qxF '/memory/' .gitignore || printf '/memory/\n' >> .gitignore
+grep -qxF 'memory/' .git/info/exclude || printf 'memory/\n' >> .git/info/exclude
 ```
+
+Use `.git/info/exclude`, not `.gitignore`: the store is personal and must not change the team's tracked files.
 
 Then write `memory/MEMORY.md`: a title, one line naming it the canonical store, and the
 type headings. Add one line to that repo's `CLAUDE.md` docs list pointing at `memory/`
