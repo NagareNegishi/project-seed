@@ -19,6 +19,12 @@ Maintained per `.claude/skills/memory/SKILL.md`.
 - [Show how to check](feedback_show_how_to_check.md) - when something needs verifying, give the user the exact check; never "ask someone"
 - [No unsourced doubts in docs](feedback_no_unsourced_doubts_in_docs.md) - no open gaps, "not verified", risk notes or my own advice without a source; suggestions only in a marked section at the bottom
 - [Full-run test failures](feedback_full_run_test_failures.md) - fails with the whole suite, passes alone: timeout means overload, wrong value means a broken test
+- [Check what exists first](feedback_check_existing_first.md) - inventory tracked + untracked before any move/copy/refactor; git status hides tracked dirs; never mv into a same-named folder
+- [Hook compliance](feedback_hook_compliance.md) - never dodge a hook denial by switching tools; fix the triggering text; pick Write/Edit over a Bash heredoc up front
+- [No step numbers in plan refs](feedback_no_step_numbers_in_plan_refs.md) - refer to other plan steps by name, never "Step N"; only on lines you add/edit
+- [Separate concerns over micro-opt](feedback_separate_concerns_over_microopt.md) - keep related-but-separate logic in distinct blocks; after two structural rejections, explain before re-editing
+- [Use adviser not critic](feedback_use_adviser_not_critic.md) - for review-my-work delegation use *-adviser agents (fix directions), not *-critic
+- [Test value not framework](feedback_test_value_not_framework.md) - each test guards a named failure mode in our logic, not framework plumbing; no seam just to enable a test
 
 ## project
 
