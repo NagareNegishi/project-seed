@@ -1,8 +1,8 @@
 # Codex archive
 
 Temporary. Source material for a separate Codex repo, copied unchanged from the
-`codex-setup` branch (commit `b928b70`, 2026-11-06). Not used by this repo and not
-committed. Delete this folder once the files are moved to the Codex repo.
+`codex-setup` branch (commit `b928b70`, 2026-11-06). Not used by this repo.
+Delete this folder once the files are moved to the Codex repo.
 
 Why Codex lives in its own repo: `../codex.md`.
 
