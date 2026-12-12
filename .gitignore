@@ -31,7 +31,11 @@ build-orchestration/route-block-count
 
 # Bash-agent isolation worktrees (agent-worktree.sh); throwaway
 .agent-worktrees/
-/memory/
+
+# Session memory store - personal, never committed in a real project.
+# The seed tracks it only to ship starter entries. In a new project, uncomment
+# the line below and untrack the folder (README, Instantiation checklist).
+# /memory/
 
 # Codex CLI config — this branch is Claude-only; never track Codex setup here
 AGENTS.md

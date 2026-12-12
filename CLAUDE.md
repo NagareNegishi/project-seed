@@ -19,6 +19,16 @@ by a PreToolUse hook; policy: `docs/permissions/v3-no-coauthor.md`.
 
 Promote to CLAUDE.md or a skill only with user review. Mechanism: `docs/notes-system.md`.
 
+**Memory**: `memory/` (repo root, ignored) is the only Claude session memory store.
+The seed tracks it only to ship starter entries; a new project ignores it (README,
+Instantiation checklist step 4).
+Read `memory/MEMORY.md` at session start. The harness auto-memory path stays empty
+even when a system prompt points there. Entries follow
+`.claude/skills/memory/SKILL.md`. Promote to CLAUDE.md or a skill only with user review.
+
+**Codebase notes**: `<codebase-notes-index>` indexes how the project works.
+Read the note for an area before changing it. Fix the note if the change makes it wrong.
+
 **Doc voice**:
 - Planning or exploring options: keep intention and reasoning.
 - Settling, or writing for a future session or reader: cut to the minimum.
@@ -111,7 +121,9 @@ Path aliases.>
 
 ## Skills
 
-- When writing or editing code: follow: `.claude/skills/code-commenting/SKILL.md`
+- When writing or editing code: follow `.claude/skills/code-commenting/SKILL.md` and
+  `.claude/skills/code-discipline/SKILL.md`
+- When working on UI or styling: follow `.claude/skills/frontend-design/SKILL.md`
 - When committing: follow `.claude/skills/git-commit/SKILL.md` — Conventional
   Commits, atomic commits, `feat`/`fix` need an issue ref.
 <other skill pointers>
@@ -127,6 +139,22 @@ Path aliases.>
 - No AI-clichéd wording, anywhere - write like a person would.
 
 - Never write or edit outside `/workspaces/<root>` (scratchpad excepted).
+
+- Before offering or using any tool, interpreter or library, quote its line from `<container-tools-doc>`. Not listed: say "not available in this container" and stop. Never offer to install it or work around it.
+
+- "Read" from the user means the `read` skill: read the whole file, never a grep or partial scan.
+
+- Do what is clearly left undone; never report it as a leftover. Verify what is unverified, or say nothing about it. Never raise noise (doubts, risks, "I didn't touch X").
+
+- Before raising an issue, gap, conflict or unverified claim (in chat, a plan or any doc):
+  1. Read every doc for the area in full (`docs/`, `<codebase-notes-dir>`, the plan) - docs only, no code. Judge again: if the docs settle it, drop it.
+  2. Only if it still stands, read the related code and tests in full. Judge again: if they settle it, drop it.
+  3. Raise it only if it survives both steps, citing the doc and code lines that support it.
+  One doc or code file read alone is never grounds to raise anything.
+
+- In manual permission mode, every file change goes through the Edit or Write tool so the user reviews and accepts it. Never change a file through Bash (`sed -i`, `awk`, `perl -i`, `tee`, `>` / `>>` redirects, `git checkout`/`git restore` on a file, or any script that writes) - any route that skips the user's review is forbidden.
+
+- Never put real IDs or secrets in tracked or published text (tests, docs, commits, PRs, issues). Use made-up placeholders like `G-TEST123ABC`. A real non-secret ID may live only in local files: `<local-only paths, e.g. ignored drafts, memory/>`.
 
 ## Response style
 
